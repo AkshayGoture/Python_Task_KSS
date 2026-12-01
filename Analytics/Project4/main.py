@@ -1,40 +1,59 @@
+
 # ====================================================================================
 # PROJECT NAME : HOUSE SALES - A Data Journey Across King County
-# DATASET      : kc_house_data.csv  (id, price, bedrooms, bathrooms, sqft_living, ...)
-# TOOLS USED   : Pandas (data), NumPy (maths), Matplotlib (graphs)
-# STORY: King County's housing market spans modest starter homes to multi-million-
-#        dollar estates. In this project we load the data, clean missing values,
-#        group properties into price tiers, draw graphs, and finally answer three
-#        questions:
-#        "Which bedroom category has the most expensive houses? Which price category
-#         is most common? What is the distribution pattern of house prices?"
+# DATASET      : kc_house_data.csv
+# TOOLS USED   : Pandas, NumPy, Matplotlib
 #
-#                 /\            /\/\
-#            /\  /  \    /\    /    \  /\
-#           /  \/    \  /  \  /      \/  \
-#   ~~~~~~~/          \/    \/            \~~~~~~~
+# PROJECT OVERVIEW:
+# King County's housing market includes houses with different prices,
+# bedrooms, bathrooms and living areas.
 #
-# HOW TO RUN : keep this main.py and the CSV file in the same folder, then
-#              python main.py
-# NOTE       : Graphs are saved in the current folder (and summary charts in
-#              "graphs" if created below)
+# This project focuses on loading, cleaning, analyzing and visualizing
+# house sales data using Python libraries.
+#
+# QUESTIONS:
+# 1. Which bedroom category has the most expensive houses?
+# 2. Which price category is most common?
+# 3. What is the distribution pattern of house prices?
+#
 # ====================================================================================
 
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
 from pathlib import Path
+
 df = pd.read_csv(r"C:\Python_Tasks\Analytics\Project4\kc_house_data.csv")
 folder = Path(r"C:\Python_Tasks\Analytics\Project4")
 
+
+# ====================================================================================
 # SCENARIO 1: DATA LOADING & BASIC CLEANING
+#
+# TASKS:
+# 1. Load the dataset using Pandas.
+# 2. Display the first 5 rows of the dataset.
+# 3. Display all column names.
+# 4. Check missing values in bedrooms, bathrooms, sqft_living and price.
+# 5. Convert the selected columns into numeric data types.
+# 6. Fill missing values:
+#       bedrooms   -> Mode
+#       bathrooms  -> Mean
+#       sqft_living -> Mean
+#       price      -> Mean
+# 7. Display the cleaned dataset and check missing values again.
+# ====================================================================================
 
 print("========== SCENARIO 1 ==========")
+
 print("\nFirst 5 Rows:")
 print(df.head())
+
 print("\nColumn Names:")
 print(df.columns.tolist())
+
 columns = ['bedrooms', 'bathrooms', 'sqft_living', 'price']
+
 print("\nMissing Values:")
 print(df[columns].isnull().sum())
 
@@ -55,7 +74,19 @@ print("\nMissing Values After Cleaning:")
 print(df[columns].isnull().sum())
 
 
+# ====================================================================================
 # SCENARIO 2: LINE GRAPH + SAVE
+#
+# TASKS:
+# 1. Select id and price columns.
+# 2. Take only the first 10 rows.
+# 3. Convert the price column into a NumPy array.
+# 4. Plot a line graph:
+#       X-axis -> Index (0-9)
+#       Y-axis -> House Price
+# 5. Add graph title and axis labels.
+# 6. Save the graph as house_prices_line.png.
+# ====================================================================================
 
 print("\n========== SCENARIO 2 ==========")
 
@@ -80,7 +111,20 @@ plt.show()
 plt.close()
 
 
+# ====================================================================================
 # SCENARIO 3: FILTERING + BAR CHART + SAVE
+#
+# TASKS:
+# 1. Filter houses where price is greater than 1,000,000.
+# 2. Count the number of houses based on bedrooms.
+# 3. Select the top 10 bedroom categories.
+# 4. Convert bedroom categories and counts into NumPy arrays.
+# 5. Plot a bar chart:
+#       X-axis -> Bedrooms
+#       Y-axis -> Number of Houses
+# 6. Rotate labels for better readability.
+# 7. Save the graph as expensive_houses_bar.png.
+# ====================================================================================
 
 print("\n========== SCENARIO 3 ==========")
 
@@ -113,7 +157,18 @@ plt.show()
 plt.close()
 
 
-# SCENARIO 4: PIE CHART + SAVE
+# ====================================================================================
+# SCENARIO 4: PIE CHART (BEDROOM DISTRIBUTION) + SAVE
+#
+# TASKS:
+# 1. Count the number of houses based on bedrooms.
+# 2. Select the top 5 bedroom categories.
+# 3. Prepare labels and values for the pie chart.
+# 4. Plot a pie chart showing bedroom distribution.
+# 5. Display percentage labels on the chart.
+# 6. Add a graph title.
+# 7. Save the graph as bedroom_distribution.png.
+# ====================================================================================
 
 print("\n========== SCENARIO 4 ==========")
 
@@ -141,7 +196,45 @@ plt.show()
 plt.close()
 
 
-# SCENARIO 5: ADVANCED ANALYSIS
+# ====================================================================================
+# SCENARIO 5: ADVANCED ANALYSIS + MULTIPLE GRAPHS
+#
+# PART 1: FEATURE CREATION
+# TASKS:
+# 1. Create a new column named Price Category.
+# 2. Classify houses into three categories:
+#       price >= 1,000,000       -> Luxury
+#       500,000 to 999,999       -> Mid Range
+#       price < 500,000          -> Affordable
+#
+# PART 2: NUMPY USAGE
+# TASKS:
+# 1. Convert the price column into a NumPy array.
+# 2. Calculate consecutive price differences using np.diff().
+#
+# PART 3: VISUALIZATIONS
+# TASKS:
+# 1. Line Graph:
+#       Plot the price trend for all houses.
+# 2. Stacked Bar Chart:
+#       Show the count of each Price Category per Bedrooms.
+# 3. Histogram:
+#       Show the distribution of house prices.
+#
+# PART 4: SAVE GRAPHS
+# TASKS:
+# 1. Save the line graph as price_trend.png.
+# 2. Save the stacked bar chart as price_category_stacked.png.
+# 3. Save the histogram as price_histogram.png.
+#
+# PART 5: INSIGHTS
+# TASKS:
+# 1. Identify the bedroom category with the highest average price
+#    among expensive houses.
+# 2. Identify the most common Price Category.
+# 3. Analyze the house price distribution:
+#       Right-skewed, Left-skewed or approximately Normal.
+# ====================================================================================
 
 print("\n========== SCENARIO 5 ==========")
 
@@ -289,5 +382,18 @@ else:
     print("House prices are Normally Distributed.")
 
 
+# ====================================================================================
+# PROJECT COMPLETION
+# ====================================================================================
+
 print("\n========== ANALYSIS COMPLETED SUCCESSFULLY ==========")
-print("\nAll 6 graphs have been saved in the Project4 folder.")
+
+print("\nGenerated Graphs:")
+print("1. house_prices_line.png")
+print("2. expensive_houses_bar.png")
+print("3. bedroom_distribution.png")
+print("4. price_trend.png")
+print("5. price_category_stacked.png")
+print("6. price_histogram.png")
+
+print("\nAll graphs are saved in the Project4 folder.")
