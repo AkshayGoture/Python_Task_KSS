@@ -12,16 +12,11 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
 
-from sklearn.linear_model import LinearRegression, Ridge, ElasticNet
+from sklearn.linear_model import LinearRegression
 from sklearn.tree import DecisionTreeRegressor
-from sklearn.ensemble import (
-    RandomForestRegressor,
-    GradientBoostingRegressor,
-    AdaBoostRegressor,
-    ExtraTreesRegressor
-)
+from sklearn.ensemble import RandomForestRegressor
 from sklearn.svm import SVR
-from sklearn.neighbors import KNeighborsRegressor
+
 
 from sklearn.metrics import mean_absolute_error, r2_score
 
@@ -96,122 +91,44 @@ model1 = evaluate_model("Linear Regression", model1)
 
 
 # ============================================================
-# 2. Ridge Regression
+# 2. Decision Tree Regressor
 # ============================================================
 
-print("\n2. Ridge Regression")
+print("\n2. Decision Tree Regressor")
 
-model2 = make_pipeline(
-    StandardScaler(),
-    Ridge()
-)
+model2 = DecisionTreeRegressor(random_state=42)
 
-model2 = evaluate_model("Ridge Regression", model2)
+model2 = evaluate_model("Decision Tree", model2)
 
 
 # ============================================================
-# 3. Decision Tree Regressor
+# 3. Random Forest Regressor
 # ============================================================
 
-print("\n3. Decision Tree Regressor")
+print("\n3. Random Forest Regressor")
 
-model3 = DecisionTreeRegressor(random_state=42)
-
-model3 = evaluate_model("Decision Tree", model3)
-
-
-# ============================================================
-# 4. Random Forest Regressor
-# ============================================================
-
-print("\n4. Random Forest Regressor")
-
-model4 = RandomForestRegressor(
+model3 = RandomForestRegressor(
     n_estimators=100,
     random_state=42,
     n_jobs=-1
 )
 
-model4 = evaluate_model("Random Forest", model4)
+model3 = evaluate_model("Random Forest", model3)
 
 
 # ============================================================
-# 5. Support Vector Regressor
+# 4. Support Vector Regressor
 # ============================================================
 
-print("\n5. Support Vector Regressor")
+print("\n4. Support Vector Regressor")
 
-model5 = make_pipeline(
+model4 = make_pipeline(
     StandardScaler(),
     SVR()
 )
 
-model5 = evaluate_model("SVR", model5)
+model4 = evaluate_model("SVR", model4)
 
-
-# ============================================================
-# 6. KNN Regressor
-# ============================================================
-
-print("\n6. KNN Regressor")
-
-model6 = make_pipeline(
-    StandardScaler(),
-    KNeighborsRegressor()
-)
-
-model6 = evaluate_model("KNN", model6)
-
-
-# ============================================================
-# 7. Gradient Boosting Regressor
-# ============================================================
-
-print("\n7. Gradient Boosting Regressor")
-
-model7 = GradientBoostingRegressor(random_state=42)
-
-model7 = evaluate_model("Gradient Boosting", model7)
-
-
-# ============================================================
-# 8. ElasticNet Regression
-# ============================================================
-
-print("\n8. ElasticNet Regression")
-
-model8 = make_pipeline(
-    StandardScaler(),
-    ElasticNet()
-)
-
-model8 = evaluate_model("ElasticNet", model8)
-
-
-# ============================================================
-# 9. AdaBoost Regressor
-# ============================================================
-
-print("\n9. AdaBoost Regressor")
-
-model9 = AdaBoostRegressor(random_state=42)
-
-model9 = evaluate_model("AdaBoost", model9)
-
-
-# ============================================================
-# 10. Extra Trees Regressor
-# ============================================================
-
-print("\n10. Extra Trees Regressor")
-
-model10 = ExtraTreesRegressor(
-    n_estimators=100,
-    random_state=42,
-    n_jobs=-1
-)
-
-model10 = evaluate_model("Extra Trees", model10)
 
 
 # ============================================================
@@ -240,15 +157,9 @@ print("\nBest Performing Algorithm:", best_algorithm)
 # Map algorithm names to their trained models
 models = {
     "Linear Regression": model1,
-    "Ridge Regression": model2,
-    "Decision Tree": model3,
-    "Random Forest": model4,
-    "SVR": model5,
-    "KNN": model6,
-    "Gradient Boosting": model7,
-    "ElasticNet": model8,
-    "AdaBoost": model9,
-    "Extra Trees": model10
+    "Decision Tree": model2,
+    "Random Forest": model3,
+    "SVR": model4,
 }
 
 best_model = models[best_algorithm]
