@@ -71,17 +71,6 @@ transform() → scales data using that info
 # Transform test data (important: do NOT fit again)
 X_test = sc.transform(X_test)
 
-# Print few scaled values
-'''
-for i in range(10):
-    print(X_train[i])
-
-print('-'*80)
-
-for i in range(10):
-    print(X_test[i])'''
-
-
 # ============================================================
 # 1. Support Vector Machine (SVM)
 # ============================================================
@@ -170,7 +159,6 @@ y_pred = classifier.predict(X_test)
 
 print('\n'+'-'*20+'Accuracy Score on the Test set'+'-'*20)
 print("{:.0%}".format(accuracy_score(y_test, y_pred)))
-
 
 
 
